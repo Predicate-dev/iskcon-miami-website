@@ -51,4 +51,31 @@ Temple information lives in two files — edit these, not the pages:
 
 ## Deployment
 
-`next.config.ts` supports GitHub Pages via `GITHUB_PAGES=true`, which sets `basePath`. Update the path to match the repository name before deploying.
+The site is a fully static export (`output: "export"`), so it can be hosted anywhere that serves files — GitHub Pages, Netlify, Cloudflare Pages, S3.
+
+### GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes on every push to `main`. To enable it once:
+
+**Settings → Pages → Source → GitHub Actions**
+
+The workflow derives `basePath` from the repository name, so a repo named `iskcon-miami-website` publishes to `https://<user>.github.io/iskcon-miami-website/`.
+
+Using a **custom domain** or a `<user>.github.io` repo? The site then lives at the domain root, so set `BASE_PATH` to an empty string in the workflow — otherwise every asset 404s.
+
+### Building locally
+
+```bash
+npm run build                                    # exports to out/ for the domain root
+GITHUB_PAGES=true BASE_PATH=/my-repo npm run build   # exports with a path prefix
+```
+
+To preview a prefixed build the way Pages serves it, place `out/` inside a directory named after the repo and serve the parent:
+
+```bash
+mkdir -p /tmp/preview/my-repo && cp -R out/. /tmp/preview/my-repo/
+cd /tmp/preview && python3 -m http.server 4321
+# → http://localhost:4321/my-repo/
+```
+
+Note `npm start` no longer applies — a static export has no server to start.
