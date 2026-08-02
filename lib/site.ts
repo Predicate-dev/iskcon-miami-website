@@ -1,17 +1,36 @@
 export const site = {
   name: "ISKCON Miami",
-  description: "A peaceful digital home for the Hare Krishna community in Miami.",
+  legalName: "Miami ISKCON Temple",
+  description:
+    "The Hare Krishna temple in Coconut Grove — daily worship, classes, festivals, and prasadam, open to everyone.",
   url: "https://iskconmiami.org",
-  address: "4000 SW 8th St, Miami, FL 33134",
-  phone: "+1 (305) 555-0108",
-  email: "info@iskconmiami.org"
+  address: "3220 Virginia Street, Coconut Grove, FL 33133",
+  mailingAddress: "3692 Grand Avenue #491, Miami, FL 33133",
+  phone: "305-867-6268",
+  phoneHref: "+13058676268",
+  email: "devotionalservice@iskconmiami.org",
+  whatsapp: "https://chat.whatsapp.com/Li4DcmOFy8SD2R92rsjvb0",
+  social: {
+    facebook: "https://www.facebook.com/",
+    youtube: "https://www.youtube.com/",
+    instagram: "https://www.instagram.com/"
+  }
 };
 
 export const navLinks = [
-  { href: "/about", label: "About" },
-  { href: "/temple", label: "Temple" },
   { href: "/visit", label: "Visit" },
-  { href: "/events", label: "Events" },
-  { href: "/media", label: "Media" },
+  { href: "/schedule", label: "Schedule" },
+  { href: "/deities", label: "Deities" },
+  { href: "/festivals", label: "Festivals" },
+  { href: "/classes", label: "Classes" },
   { href: "/donate", label: "Donate" }
+];
+
+export const footerLinks = [
+  { href: "/visit", label: "Directions & Parking" },
+  { href: "/schedule", label: "Temple Timings" },
+  { href: "/calendar", label: "Vaisnava Calendar" },
+  { href: "/founder", label: "Founder-Acarya" },
+  { href: "/resources", label: "Resources" },
+  { href: "/contact", label: "Contact" }
 ];

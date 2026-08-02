@@ -1,9 +1,23 @@
-export function PageShell({ title, body }: { title: string; body: string }) {
+import { Reveal } from "@/components/reveal";
+
+export function PageShell({
+  eyebrow = "ISKCON Miami",
+  title,
+  body
+}: {
+  eyebrow?: string;
+  title: string;
+  body?: string;
+}) {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-20">
-      <p className="text-sm uppercase tracking-[0.3em] text-saffron">Temple Page</p>
-      <h1 className="mt-3 font-serif text-5xl text-darkBrown">{title}</h1>
-      <p className="mt-6 text-lg text-darkBrown/75">{body}</p>
+    <section className="relative overflow-hidden border-b border-plum/[0.06] bg-hero-mesh">
+      <div className="mx-auto max-w-7xl px-5 pb-16 pt-20 md:pb-24 md:pt-28">
+        <Reveal className="max-w-3xl">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1 className="mt-4 text-5xl text-plum-800 md:text-7xl">{title}</h1>
+          {body ? <p className="mt-6 max-w-2xl text-lg leading-relaxed text-plum-600">{body}</p> : null}
+        </Reveal>
+      </div>
     </section>
   );
 }
