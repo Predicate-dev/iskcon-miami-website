@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   output: "export",
   basePath,
   assetPrefix: basePath || undefined,
+  // `unoptimized` images bypass the loader that would prepend basePath, so files
+  // served straight out of public/ need the prefix applied by hand. Exposing it
+  // here keeps that one step in sync with basePath above.
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   trailingSlash: true,
   images: {
     // No image optimization server exists on Pages.
