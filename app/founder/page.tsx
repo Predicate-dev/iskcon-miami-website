@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
 import { Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Founder-Acarya",
@@ -41,7 +43,20 @@ export default function FounderPage() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="space-y-8">
+            <figure>
+              <Image
+                src={images.prabhupada.src}
+                alt={images.prabhupada.alt}
+                width={images.prabhupada.width}
+                height={images.prabhupada.height}
+                className="rounded-4xl shadow-soft"
+              />
+              <figcaption className="mt-3 text-sm text-plum-500">
+                The murti of Srila Prabhupada in the temple room, where Guru-puja is offered each morning.
+              </figcaption>
+            </figure>
+
             <aside className="card h-fit">
               <h2 className="text-2xl text-plum-800">Learn more</h2>
               <div className="rule my-6" />

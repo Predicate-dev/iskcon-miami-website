@@ -5,6 +5,8 @@
 :root {
   --bg: #faf5ec;
   --fg: #2e1a2b;
+  /* Header height — the home hero pulls up by exactly this to sit beneath it. */
+  --header-h: 72px;
 }
 
 @layer base {

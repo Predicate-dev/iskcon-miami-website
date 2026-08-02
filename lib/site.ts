@@ -17,6 +17,10 @@ export const site = {
   }
 };
 
+// Routes whose hero is a full-bleed photo that the header sits over — these need
+// light type and a scrim until the page scrolls and the bar gains a background.
+export const photoHeroRoutes = new Set(["/", "/visit", "/schedule", "/deities", "/classes", "/festivals"]);
+
 export const navLinks = [
   { href: "/visit", label: "Visit" },
   { href: "/schedule", label: "Schedule" },

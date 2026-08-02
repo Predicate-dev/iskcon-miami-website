@@ -5,12 +5,19 @@ import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { navLinks, site } from "@/lib/site";
+import { navLinks, photoHeroRoutes, site } from "@/lib/site";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+
+  // `trailingSlash` is on for the static export, so routes arrive as "/deities/".
+  const route = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+
+  // Photo-hero pages open on a full-bleed image that the header sits over, so the
+  // bar needs light type until the page scrolls and gains its own background.
+  const overHero = photoHeroRoutes.has(route) && !scrolled && !open;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -27,30 +34,55 @@ export function Header() {
     <header
       className={clsx(
         "sticky top-0 z-50 transition-all duration-300",
-        scrolled ? "border-b border-plum/[0.08] bg-cream-100/85 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled || open ? "border-b border-plum/[0.08] bg-cream-100/85 backdrop-blur-xl" : "border-b border-transparent"
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4">
+      {/* Darkens the top of bright hero photos so the light type stays legible. */}
+      <div
+        aria-hidden="true"
+        className={clsx(
+          "pointer-events-none absolute inset-x-0 top-0 h-[calc(var(--header-h)*1.6)] bg-gradient-to-b from-plum-900/60 via-plum-900/25 to-transparent transition-opacity duration-300",
+          overHero ? "opacity-100" : "opacity-0"
+        )}
+      />
+
+      <div className="relative mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-6 px-5">
         <Link href="/" className="group flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-plum-800 text-cream-100 transition group-hover:bg-saffron-500">
+          <span
+            className={clsx(
+              "flex h-10 w-10 items-center justify-center rounded-full transition group-hover:bg-saffron-500",
+              overHero ? "bg-white/15 text-cream-100 backdrop-blur" : "bg-plum-800 text-cream-100"
+            )}
+          >
             <LotusMark />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="font-serif text-lg font-semibold text-plum-800">{site.name}</span>
-            <span className="mt-1 text-[11px] uppercase tracking-[0.2em] text-plum-500">Coconut Grove</span>
+            <span className={clsx("font-serif text-lg font-semibold", overHero ? "text-cream-100" : "text-plum-800")}>
+              {site.name}
+            </span>
+            <span
+              className={clsx(
+                "mt-1 text-[11px] uppercase tracking-[0.2em]",
+                overHero ? "text-cream-100/70" : "text-plum-500"
+              )}
+            >
+              Coconut Grove
+            </span>
           </span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
-            const active = pathname === link.href;
+            const active = route === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 className={clsx(
                   "rounded-full px-4 py-2 text-sm transition",
-                  active ? "bg-plum-800 text-cream-100" : "text-plum-600 hover:bg-white/70 hover:text-plum-800"
+                  active && "bg-plum-800 text-cream-100",
+                  !active && overHero && "text-cream-100/85 hover:bg-white/15 hover:text-white",
+                  !active && !overHero && "text-plum-600 hover:bg-white/70 hover:text-plum-800"
                 )}
               >
                 {link.label}
@@ -60,17 +92,34 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a href={`tel:${site.phoneHref}`} className="flex items-center gap-2 text-sm text-plum-600 hover:text-plum-800">
+          <a
+            href={`tel:${site.phoneHref}`}
+            className={clsx(
+              "flex items-center gap-2 text-sm transition",
+              overHero ? "text-cream-100/85 hover:text-white" : "text-plum-600 hover:text-plum-800"
+            )}
+          >
             <Phone className="h-4 w-4" />
             {site.phone}
           </a>
-          <Link href="/visit" className="btn-primary">
+          <Link
+            href="/visit"
+            className={clsx(
+              "btn",
+              overHero
+                ? "bg-cream-100 text-plum-800 hover:bg-saffron-400 hover:text-white"
+                : "bg-plum-800 text-cream-100 hover:bg-saffron-500"
+            )}
+          >
             Plan a Visit
           </Link>
         </div>
 
         <button
-          className="rounded-full border border-plum/15 p-2 text-plum-800 lg:hidden"
+          className={clsx(
+            "rounded-full border p-2 transition lg:hidden",
+            overHero ? "border-cream-100/30 text-cream-100" : "border-plum/15 text-plum-800"
+          )}
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={open}

@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin, Sparkles, Utensils, BookOpen, HeartHandshake } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Clock, MapPin, Utensils, BookOpen, HeartHandshake } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
 import { site } from "@/lib/site";
+import { images } from "@/lib/images";
 import { deities, festivals, weekdaySchedule } from "@/lib/content";
 
 const highlights = [
@@ -35,59 +37,74 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-hero-mesh">
-        <div className="pointer-events-none absolute -right-24 top-10 h-72 w-72 animate-float rounded-full bg-saffron-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute -left-20 bottom-0 h-80 w-80 animate-float rounded-full bg-lotus/20 blur-3xl [animation-delay:-4s]" />
+      <section className="relative -mt-[var(--header-h)] flex min-h-[92vh] items-end overflow-hidden">
+        <Image
+          src={images.kirtan.src}
+          alt={images.kirtan.alt}
+          width={images.kirtan.width}
+          height={images.kirtan.height}
+          priority
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-plum-900 via-plum-900/70 to-plum-900/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-plum-900/70 to-transparent" />
 
-        <div className="relative mx-auto max-w-7xl px-5 pb-24 pt-20 md:pb-32 md:pt-28">
-          <Reveal className="max-w-4xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-plum/10 bg-white/70 px-4 py-1.5 text-xs uppercase tracking-eyebrow text-plum-600 backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5 text-saffron-500" />
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-32 md:pb-24">
+          <Reveal className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cream-100/25 bg-white/10 px-4 py-1.5 text-xs uppercase tracking-eyebrow text-cream-100 backdrop-blur">
               Hare Krishna Temple · Coconut Grove
             </span>
-            <h1 className="mt-7 text-5xl leading-[1.05] text-plum-800 md:text-7xl lg:text-8xl">
+            <h1 className="mt-7 text-5xl leading-[1.03] text-cream-100 md:text-7xl lg:text-8xl">
               A place to stop,
               <br />
-              <span className="bg-gradient-to-r from-saffron-600 via-gold to-lotus bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-saffron-300 via-gold to-lotus bg-clip-text text-transparent">
                 chant, and be still.
               </span>
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-plum-600 md:text-xl">
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-cream-100/85 md:text-xl">
               Since 1970 our doors have opened before sunrise for kirtan, class and prasadam. Everyone is welcome —
               whether you have practiced for decades or are simply curious.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/visit" className="btn-primary">
+              <Link
+                href="/visit"
+                className="btn rounded-full bg-cream-100 px-6 py-3 text-plum-800 hover:bg-saffron-400 hover:text-white"
+              >
                 Plan your visit
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/schedule" className="btn-ghost">
+              <Link
+                href="/schedule"
+                className="btn rounded-full border border-cream-100/35 px-6 py-3 text-cream-100 hover:bg-white/10"
+              >
                 Today&apos;s schedule
               </Link>
             </div>
           </Reveal>
-
-          {/* Quick facts strip */}
-          <Reveal delay={0.15} className="mt-16">
-            <div className="grid gap-px overflow-hidden rounded-3xl border border-plum/[0.07] bg-plum/[0.07] shadow-soft sm:grid-cols-3">
-              <div className="bg-white/80 p-6 backdrop-blur">
-                <p className="eyebrow">Opens</p>
-                <p className="mt-2 font-serif text-3xl text-plum-800">4:30 AM</p>
-                <p className="mt-1 text-sm text-plum-500">Mangala-arati, daily</p>
-              </div>
-              <div className="bg-white/80 p-6 backdrop-blur">
-                <p className="eyebrow">Next festival</p>
-                <p className="mt-2 font-serif text-xl text-plum-800">{nextFestival.name}</p>
-                <p className="mt-1 text-sm text-plum-500">{nextFestival.date}</p>
-              </div>
-              <div className="bg-white/80 p-6 backdrop-blur">
-                <p className="eyebrow">Find us</p>
-                <p className="mt-2 font-serif text-xl text-plum-800">3220 Virginia Street</p>
-                <p className="mt-1 text-sm text-plum-500">Coconut Grove, FL 33133</p>
-              </div>
-            </div>
-          </Reveal>
         </div>
+      </section>
+
+      {/* Quick facts strip */}
+      <section className="mx-auto -mt-12 max-w-7xl px-5">
+        <Reveal>
+          <div className="grid gap-px overflow-hidden rounded-3xl border border-plum/[0.07] bg-plum/[0.07] shadow-lift sm:grid-cols-3">
+            <div className="bg-cream-50 p-7">
+              <p className="eyebrow">Opens</p>
+              <p className="mt-2 font-serif text-3xl text-plum-800">4:30 AM</p>
+              <p className="mt-1 text-sm text-plum-500">Mangala-arati, daily</p>
+            </div>
+            <div className="bg-cream-50 p-7">
+              <p className="eyebrow">Next festival</p>
+              <p className="mt-2 font-serif text-xl leading-snug text-plum-800">{nextFestival.name}</p>
+              <p className="mt-1 text-sm text-plum-500">{nextFestival.date}</p>
+            </div>
+            <div className="bg-cream-50 p-7">
+              <p className="eyebrow">Find us</p>
+              <p className="mt-2 font-serif text-xl text-plum-800">3220 Virginia Street</p>
+              <p className="mt-1 text-sm text-plum-500">Coconut Grove, FL 33133</p>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* Highlights */}
@@ -113,34 +130,52 @@ export default function HomePage() {
 
       {/* Deities */}
       <section className="relative overflow-hidden bg-plum-800 text-cream-100">
-        <div className="pointer-events-none absolute inset-0 bg-hero-mesh opacity-40" />
         <div className="relative mx-auto max-w-7xl px-5 py-24 md:py-32">
-          <Reveal className="max-w-3xl">
-            <p className="eyebrow text-saffron-300">The altar</p>
-            <h2 className="mt-4 text-4xl md:text-5xl">Who is worshipped here</h2>
-            <p className="mt-5 text-lg leading-relaxed text-cream-100/70">
-              Four sets of Deities receive daily worship, each with its own history in this community.
-            </p>
-          </Reveal>
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            {deities.map((deity, i) => (
-              <Reveal key={deity.name} delay={i * 0.07}>
-                <div className="h-full rounded-3xl border border-cream-100/10 bg-white/[0.04] p-8 backdrop-blur transition hover:border-saffron-300/40 hover:bg-white/[0.07]">
-                  <h3 className="font-serif text-2xl text-cream-100">{deity.name}</h3>
-                  <p className="mt-4 leading-relaxed text-cream-100/70">{deity.description}</p>
+          <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+            <Reveal>
+              <div className="relative">
+                <Image
+                  src={images.altarDeities.src}
+                  alt={images.altarDeities.alt}
+                  width={images.altarDeities.width}
+                  height={images.altarDeities.height}
+                  className="rounded-4xl shadow-lift"
+                />
+                <div className="absolute -bottom-6 -right-4 hidden w-44 overflow-hidden rounded-3xl border-4 border-plum-800 shadow-lift sm:block">
+                  <Image
+                    src={images.altarWorship.src}
+                    alt={images.altarWorship.alt}
+                    width={images.altarWorship.width}
+                    height={images.altarWorship.height}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
-              </Reveal>
-            ))}
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1}>
+              <p className="eyebrow text-saffron-300">The altar</p>
+              <h2 className="mt-4 text-4xl md:text-5xl">Who is worshipped here</h2>
+              <p className="mt-5 text-lg leading-relaxed text-cream-100/70">
+                Four sets of Deities receive daily worship, each with its own history in this community.
+              </p>
+              <ul className="mt-10 space-y-6">
+                {deities.map((deity) => (
+                  <li key={deity.name} className="border-l-2 border-saffron-400/40 pl-5">
+                    <h3 className="font-serif text-xl text-cream-100">{deity.name}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-cream-100/65">{deity.description}</p>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/deities"
+                className="mt-10 inline-flex items-center gap-2 rounded-full border border-cream-100/25 px-6 py-3 text-sm transition hover:border-saffron-300 hover:text-saffron-300"
+              >
+                Read the temple history
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Reveal>
           </div>
-          <Reveal delay={0.2}>
-            <Link
-              href="/deities"
-              className="mt-12 inline-flex items-center gap-2 rounded-full border border-cream-100/25 px-6 py-3 text-sm transition hover:border-saffron-300 hover:text-saffron-300"
-            >
-              Read the temple history
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Reveal>
         </div>
       </section>
 
@@ -150,9 +185,9 @@ export default function HomePage() {
         title="Before the city wakes"
         lead="The first half of the day carries the heart of temple practice. Arrive at any point — nothing needs to be booked."
       >
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <Reveal>
-            <div className="card">
+        <div className="grid gap-8 lg:grid-cols-3">
+          <Reveal className="lg:col-span-2">
+            <div className="card h-full">
               <ol className="divide-y divide-plum/[0.07]">
                 {weekdaySchedule.slice(0, 6).map((program) => (
                   <li key={program.name} className="flex items-baseline gap-6 py-4 first:pt-0">
@@ -173,25 +208,37 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="flex h-full flex-col justify-between rounded-3xl bg-gradient-to-br from-saffron-500 to-lotus p-9 text-white shadow-lift">
-              <div>
-                <HeartHandshake className="h-8 w-8" />
-                <h3 className="mt-6 font-serif text-3xl">Support the temple</h3>
-                <p className="mt-4 leading-relaxed text-white/85">
-                  Worship, festivals and the daily feast are sustained entirely by the community. Give once or monthly
-                  through Zelle, PayPal, check or wire.
-                </p>
-              </div>
-              <Link
-                href="/donate"
-                className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-white/95 px-6 py-3 text-sm font-medium text-plum-800 transition hover:bg-white"
-              >
-                Ways to give
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+            <div className="relative h-full min-h-[320px] overflow-hidden rounded-3xl shadow-soft">
+              <Image
+                src={images.harmonium.src}
+                alt={images.harmonium.alt}
+                width={images.harmonium.width}
+                height={images.harmonium.height}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
             </div>
           </Reveal>
         </div>
+
+        <Reveal delay={0.15}>
+          <div className="mt-8 flex flex-col justify-between gap-8 overflow-hidden rounded-4xl bg-gradient-to-br from-saffron-500 to-lotus p-9 text-white shadow-lift md:flex-row md:items-center md:p-12">
+            <div className="max-w-xl">
+              <HeartHandshake className="h-8 w-8" />
+              <h3 className="mt-5 font-serif text-3xl">Support the temple</h3>
+              <p className="mt-3 leading-relaxed text-white/85">
+                Worship, festivals and the daily feast are sustained entirely by the community. Give once or monthly
+                through Zelle, PayPal, check or wire.
+              </p>
+            </div>
+            <Link
+              href="/donate"
+              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white/95 px-6 py-3 text-sm font-medium text-plum-800 transition hover:bg-white"
+            >
+              Ways to give
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </Reveal>
       </Section>
 
       {/* Festivals */}
@@ -220,7 +267,7 @@ export default function HomePage() {
       {/* Visit CTA */}
       <Section className="pt-0">
         <Reveal>
-          <div className="overflow-hidden rounded-4xl border border-plum/[0.07] bg-white/70 shadow-soft backdrop-blur">
+          <div className="overflow-hidden rounded-4xl border border-plum/[0.07] bg-white/70 shadow-soft">
             <div className="grid md:grid-cols-2">
               <div className="p-10 md:p-14">
                 <p className="eyebrow">Come by</p>
@@ -237,17 +284,19 @@ export default function HomePage() {
                     Call {site.phone}
                   </a>
                 </div>
+                <p className="mt-8 flex items-center gap-2 text-sm text-plum-500">
+                  <MapPin className="h-4 w-4 text-saffron-600" />
+                  Corner of Virginia Street and Day Avenue
+                </p>
               </div>
-              <div className="relative flex items-center justify-center bg-gradient-to-br from-cream-200 to-cream-300 p-10 md:p-14">
-                <div className="text-center">
-                  <MapPin className="mx-auto h-8 w-8 text-saffron-600" />
-                  <p className="mt-5 font-serif text-3xl leading-snug text-plum-800">
-                    3220 Virginia Street
-                    <br />
-                    Coconut Grove
-                  </p>
-                  <p className="mt-3 text-sm text-plum-500">At the corner of Virginia Street and Day Avenue</p>
-                </div>
+              <div className="relative min-h-[320px]">
+                <Image
+                  src={images.garden.src}
+                  alt={images.garden.alt}
+                  width={images.garden.width}
+                  height={images.garden.height}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
               </div>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Info } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
+import { images } from "@/lib/images";
 import { Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { weekdaySchedule, sundayEvening } from "@/lib/content";
@@ -18,6 +19,7 @@ export default function SchedulePage() {
         eyebrow="Devotional events"
         title="Temple timings"
         body="The same order of programs runs Monday through Saturday. Sunday evening opens into the feast."
+        image={images.seated}
       />
 
       <Section>

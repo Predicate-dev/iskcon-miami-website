@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Car, Compass, Footprints, Shirt, Clock, MapPin } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
+import { images } from "@/lib/images";
 import { Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { site } from "@/lib/site";
@@ -40,6 +41,7 @@ export default function VisitPage() {
         eyebrow="About our temple"
         title="Visiting the temple"
         body="We are on the corner of Virginia Street and Day Avenue in Coconut Grove. There is no admission and no need to book."
+        image={images.giftShop}
       />
 
       <Section>

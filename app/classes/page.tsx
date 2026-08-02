@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Sunrise, Sunset, Languages } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
+import { images } from "@/lib/images";
 import { Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { classSubjects } from "@/lib/content";
@@ -20,6 +21,7 @@ export default function ClassesPage() {
         eyebrow="Devotional events"
         title="Classes"
         body="Scripture is read and discussed twice a day, every day. No preparation is needed and no one is asked to speak."
+        image={images.gathering}
       />
 
       <Section>

@@ -5,6 +5,7 @@ import { PageShell } from "@/components/page-shell";
 import { Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { festivals } from "@/lib/content";
+import { images } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Festivals",
@@ -18,6 +19,7 @@ export default function FestivalsPage() {
         eyebrow="Devotional events"
         title="Festivals"
         body="The great days of the year, when the temple fills with kirtan, decoration and prasadam. All are open to visitors."
+        image={images.rathaYatra}
       />
 
       <Section>

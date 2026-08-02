@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page-shell";
+import { images } from "@/lib/images";
 import { Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { deities, history } from "@/lib/content";
@@ -17,6 +18,7 @@ export default function DeitiesPage() {
         eyebrow="About our temple"
         title="Deities & history"
         body="Four sets of Deities receive daily worship here. Each arrived at a different point in a story that begins in 1970."
+        image={images.altarWorship}
       />
 
       <Section eyebrow="The altar" title="Worshipped daily">
